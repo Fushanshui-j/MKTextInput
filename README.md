@@ -2,17 +2,27 @@
 
 输入规则与 UIKit 编辑行为。支持 iOS 16 及以上，Swift Package 使用 Swift 工具链 6.2 及以上。
 
-## 本地集成
+## 集成
 
-无第三方依赖。
+### Swift Package Manager
 
-**Swift Package Manager** · 在 Xcode 中选择 File → Add Package Dependencies → Add Local，选择包含 Package.swift 的 MKTextInput 目录，勾选同名产品并添加到应用 target。
+在 Xcode 的 Add Package Dependencies 中输入 `https://github.com/Fushanshui-j/MKTextInput.git`，选择分支 `master`，将 `MKTextInput` 添加到 App Target。手写 Package.swift 时，分别加入以下两项。
 
-**CocoaPods** · 在应用 target 内加入以下声明，按实际目录调整相对路径。执行 `pod install` 后打开 .xcworkspace。两种接入方式任选一种。
+```swift
+// Package.dependencies
+.package(url: "https://github.com/Fushanshui-j/MKTextInput.git", branch: "master")
+
+// target.dependencies
+.product(name: "MKTextInput", package: "MKTextInput")
+```
+
+### CocoaPods
 
 ```ruby
-pod 'MKTextInput', :path => '../MKTextInput'
+pod 'MKTextInput', :git => 'https://github.com/Fushanshui-j/MKTextInput.git', :branch => 'master'
 ```
+
+执行 `pod install` 后打开工作区。两种方式任选其一。
 
 ## 运行示例
 
