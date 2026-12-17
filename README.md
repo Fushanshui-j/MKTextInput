@@ -2,6 +2,33 @@
 
 输入规则与 UIKit 编辑行为。支持 iOS 16 及以上，Swift Package 使用 Swift 工具链 6.2 及以上。
 
+## 运行完整示例
+
+```bash
+git clone https://github.com/Fushanshui-j/MKTextInput.git
+open MKTextInput/Example/MKTextInputExample.xcodeproj
+```
+
+用支持 Swift 6.2 的 Xcode 打开[示例工程](Example/MKTextInputExample.xcodeproj)，选择 **MKTextInputExample** 和 iOS 16 或更高版本的 iPhone 模拟器，按 **⌘R**。工程直接引用仓库内的组件源码。首次解析第三方依赖时需要联网，真机运行还需选择签名团队。
+
+[查看完整示例源码](Example/Example.swift) · 集成到已有 App 时，只需参考页面和调用逻辑，保留自己项目的 App 入口。
+
+<img src="Docs/Example.jpg" width="280" alt="MKTextInput 示例在 iPhone 模拟器中的运行效果">
+
+### 操作步骤与预期结果
+
+一个页面同时演示 UITextField 和 UITextView。金额和备注分别持有自己的行为对象，不共用选区或上一次合法文本。
+
+| 输入 | 观察点 |
+| --- | --- |
+| 金额输入 12.34，再输入 5 | 保持最多两位小数，查看拒绝原因 |
+| 备注粘贴两行文字 | 换行按策略转换为空格，计数随文本更新 |
+| 输入中文拼音并选词，或粘贴含 emoji 的文本 | 对比组合输入期间和提交后的文本、选区与字符计数 |
+| 点「回填」 | 两个控件分别显示 38.50 和一条咖啡备注，再编辑验证快照已更新 |
+| 点「结束编辑」 | 触发结束编辑阶段，检查最终文本 |
+
+`price` 和 `message` 是控制器的持久属性。不要在每次代理回调里新建行为对象，否则无法连续追踪同一次编辑的选区和有效快照。
+
 ## 集成
 
 ### Swift Package Manager
@@ -24,15 +51,6 @@ pod 'MKTextInput', :git => 'https://github.com/Fushanshui-j/MKTextInput.git', :b
 
 执行 `pod install` 后打开工作区。两种方式任选其一。
 
-## 运行示例
-
-将 [Example/MKExample.swift](Example/MKExample.swift) 加入已有 UIKit 示例应用的 target。在 SceneDelegate 已创建 window 后、调用 makeKeyAndVisible() 前设置根控制器。
-
-```swift
-window?.rootViewController = MKTextInputExample()
-```
-
-在金额框输入 12.34，再输入第三位小数；输入 .5 后结束编辑，检查金额规范化。备注框粘贴超过 12 个字符的文字，再试中文拼音和 emoji，观察计数及光标位置。
 
 ## 先定义规则
 
